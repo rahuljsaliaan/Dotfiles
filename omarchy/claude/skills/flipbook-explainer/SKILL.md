@@ -1,6 +1,6 @@
 ---
 name: flipbook-explainer
-description: Explain a concept, system, workflow, codebase area or a plan as a flip-book web page — one idea per page, bright ByteByteGo-style diagrams that animate and step through numbered beats, plain words from zero, in the user's dark theme. Use it whenever the user wants to understand or be shown how something works ("explain X", "how does Y work", "walk me through Z", "help me understand", "visualize this flow / architecture", "make an explainer, a diagram, a visual"), and whenever they ask for a plan, design or proposal to review visually ("put the plan in an artifact", "architecture diagram of the plan so I can decide") — even when they never say "flip book". Not for a short chat answer, a data dashboard, or an editable document or slide file (.docx, .pptx).
+description: Explain a concept, system, workflow, codebase area or a plan as a flip-book web page — one idea per page, bright ByteByteGo-style diagrams that animate and step through numbered beats, plain words from zero, in one consistent dark theme. Use it whenever the user wants to understand or be shown how something works ("explain X", "how does Y work", "walk me through Z", "help me understand", "visualize this flow / architecture", "make an explainer, a diagram, a visual"), and whenever they ask for a plan, design or proposal to review visually ("put the plan in an artifact", "architecture diagram of the plan so I can decide") — even when they never say "flip book". Not for a short chat answer, a data dashboard, or an editable document or slide file (.docx, .pptx).
 ---
 
 # Flipbook explainer
@@ -10,8 +10,9 @@ that builds in numbered beats, with a single-sentence headline that makes a clai
 pages sideways (buttons, arrow keys, swipe, a Contents menu). Nothing ever scrolls and the text is never
 shrunk.
 
-The user designed this style over many rounds of feedback on a real page (a plan for an AI engine's
-context management). The rules below are theirs; the reasons are given so you can apply them to subjects they never saw.
+The style was settled over many rounds of reader feedback on a real page, a plan for an AI engine's
+context management. The rules below come from that feedback. The reasons are given so you can apply them
+to subjects the feedback never covered.
 
 ## Two modes
 
@@ -41,11 +42,11 @@ from-zero start and adds the decision.
 Keep the detail out of the page in plan mode. Files, laws, tests and edge cases go in a local
 `<name>-plan.md` next to the page, and the page says the file exists.
 
-## The user's rules, and why
+## The rules, and why
 
 1. **Start from zero.** Never assume the reader knows the current system. Show how it works now before
    anything new.
-   *Why: the user could not follow diagrams that assumed today's system was known.*
+   *Why: a reader could not follow diagrams that assumed today's system was known.*
 2. **Pictures first, details kept behind.** Each page has one picture and at most about six beats. Put
    precision in a side file or a linked doc, not on the page.
 3. **Vivid, ByteByteGo-style visuals.** Use solid bright boxes with white text and an icon, numbered
@@ -55,7 +56,7 @@ Keep the detail out of the page in plan mode. Files, laws, tests and edge cases 
 4. **Plain names that cannot be mixed up.** Give every part a name a newcomer would use ("Gauge",
    "Trimmer", "Notebook"). Say what it does in one line, and set it against its neighbour where they
    could blur ("The gauge only reads. The trimmer acts on what it reads.").
-   *Why: two near-synonyms ("meter" and "ladder") read as the same thing to the user.*
+   *Why: two near-synonyms ("meter" and "ladder") read as the same thing to a reader.*
 5. **One idea per page. Flip, never scroll.** Use chapter covers, a Contents menu and a hash per page.
    If a page is too full, split it: a child with `data-pg` gets its own page.
 6. **No scrollbar, and no shrinking text to fit.** Change the layout instead. The diagram takes the
@@ -63,22 +64,22 @@ Keep the detail out of the page in plan mode. Files, laws, tests and edge cases 
    page. The runtime scales a page down only as a last resort on a phone.
    *Why: "what you did was reduce font, that is wrong".*
 7. **Slide, don't flip.** Pages slide sideways. A 3D page-turn was tried and disliked.
-8. **Answer questions where they were asked.** When the user asks something in a comment ("is this
+8. **Answer questions where they were asked.** When the reader asks something in a comment ("is this
    caching?", "are these the same?"), answer in the thread, and add a card to the page next to the piece
    they asked about. Cards that pin down a confusable term or offer an analogy work best ("It is not
    caching. Caching keeps something to reuse it…").
 9. **Say where the numbers come from.** When a page shows a threshold, a limit or a default, say who
-   sets it and how it can be changed. The user will ask.
+   sets it and how it can be changed. The reader will ask.
 10. **Simple English.** Use short sentences, headlines that make a claim, everyday words, and terms
     defined on the words page. No code names on the page unless the reader works with them.
 
 ## Look and feel
 
-The theme lives in `assets/` and is the user's chosen look. Use it as it is, and never re-type or fork
+The theme lives in `assets/` and is the chosen look. Use it as it is, and never re-type or fork
 it into a page.
 
 - **Dark by default**, with a Light/Dark switch in the top bar. The choice is stored under
-  `lavish-theme` (every storage access is in try/catch), and the page is still dark when storage is
+  `lavish-theme`, the key Lavish pages share (every storage access is in try/catch), and the page is still dark when storage is
   unavailable.
 - **Fonts:** Space Grotesk for headings, Inter for text, JetBrains Mono for eyebrows, labels and numbers.
 - **Palette:** blue, orange, green, purple, pink, teal, yellow, red, slate and navy. Each comes as a
@@ -98,12 +99,14 @@ it into a page.
    `references/diagrams.md`. `assets/example-content.html` is a small, complete worked example: read it
    before your first page.
 4. **Build:**
-   `python3 ~/.claude/skills/flipbook-explainer/scripts/build.py content.html <out>.html --title "Two To Four Words"`.
+   `python3 <skill-dir>/scripts/build.py content.html <out>.html --title "Two To Four Words"`, where
+   `<skill-dir>` is this skill's folder (the base directory shown when the skill loads).
    - Add `--artifact` for the claude.ai Artifact tool.
    - Add `--extra-css` / `--extra-js` for a page's own one-off pieces.
    - Fix every `problem:` it prints. It catches beats that light missing parts, unknown icons, duplicate
      ids and reserved ids (`#settings` is the host page's own link).
-5. **Check it in a browser** (the user's own Chromium through Claude in Chrome):
+5. **Check it in a browser** (one you can drive, such as Claude in Chrome; prefer the user's own
+   browser and profile):
    - Flip through every page at the user's window size.
    - Run `flipbook.audit()` in the page. Any page with `scale < 1` on a desktop, or `overflowX`, needs
      splitting or re-laying out.
@@ -117,8 +120,9 @@ it into a page.
      loading). The built page already meets the page contract: a short `<title>`, colour tokens on
      `:root` with both dark-mode guards, Google Fonts only, no external scripts. Publish the file built
      with `--artifact`.
-   - **Lavish or a local file:** follow the user's Lavish rules (dark default, `npx -y lavish-axi <file>
-     --no-open`, then `browser-here <url>`).
+   - **Lavish or a local file:** if the user reviews pages with Lavish (`lavish-axi`), open it that way,
+     following any Lavish rules in their CLAUDE.md. Otherwise give them the local file, opened with
+     the browser command they normally use.
    - Keep the source next to the project's other pages (the repo's `.lavish/` folder when it has one).
      Keep `content.html` too, since edits are made there and rebuilt.
 7. **Comments.** After publishing, keep watching the page's comment threads until the user says stop.
