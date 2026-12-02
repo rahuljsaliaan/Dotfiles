@@ -44,3 +44,7 @@
 
 - When the user says "quick task", do it fast: keep reasoning short and skip build, lint, typecheck and test runs.
 - Still do the critical checks: the right repo, branch and base, nothing destructive, no private data, and no AI attribution.
+
+# graphify
+- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

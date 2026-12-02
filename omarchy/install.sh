@@ -177,6 +177,14 @@ fi
 # Tools from mise/config.toml (pnpm), next to Omarchy's own mise tools.
 mise install >/dev/null 2>&1 && printf '  ok       mise tools (pnpm)\n'
 
+# graphify: turns a codebase or docs into a knowledge graph Claude Code can
+# query (/graphify). `graphify install` writes its skill to ~/.claude/skills/
+# and is idempotent: the CLAUDE.md copied above already carries its section.
+if command -v uv >/dev/null; then
+  uv tool install graphifyy >/dev/null 2>&1 && graphify install >/dev/null 2>&1 \
+    && printf '  ok       graphify (CLI + Claude Code skill)\n'
+fi
+
 # Microsoft Teams as a desktop app (teams-for-linux, prebuilt from the
 # project's GitHub releases) instead of the Chromium web app: it keeps running
 # in the tray when its window is closed, so notifications still arrive.
