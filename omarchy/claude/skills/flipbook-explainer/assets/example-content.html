@@ -1,0 +1,167 @@
+<!-- A worked example in explain mode. Build it with:
+     python3 <skill-dir>/scripts/build.py example-content.html example.html --title "How Web Pages Load"
+     It shows: the start page, chapter covers, a words page, a stepping scene, a before/after pair with
+     answer cards, compare cards and a recap. The plan-only blocks (phases, decisions, roadmap) are in
+     references/components.md. -->
+
+<header class="hero">
+  <div class="eyebrow">Explainer · Web basics · 1 Dec 2026</div>
+  <h1>How a Web Page Loads</h1>
+  <p class="lead">What happens between typing an address and seeing the page, explained from zero. Part 1 follows one trip, step by step. Part 2 shows what makes the second visit fast.</p>
+  <div class="tiles" aria-label="The four parts of the trip">
+    <div class="tl"><span class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span><span>Browser<small>asks, then draws</small></span></div>
+    <div class="tl"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span><span>DNS<small>finds the address</small></span></div>
+    <div class="tl"><span class="ico" style="background:var(--slate)"><svg viewBox="0 0 24 24"><use href="#i-server"/></svg></span><span>Server<small>keeps the page</small></span></div>
+    <div class="tl"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></span><span>Cache<small>skips the trip</small></span></div>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <span><b>Part 1</b><a href="#words">Words</a><a href="#trip">One trip</a></span>
+    <span><b>Part 2</b><a href="#cache">The cache</a><a href="#compare">Cache vs CDN</a><a href="#recap">Remember</a></span>
+  </nav>
+  <div class="book-only" style="gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="book-start" style="background:var(--blue);color:#fff;border-color:var(--blue)">Start reading ›</button><span class="note">Flip with the arrow keys, the buttons at the bottom, or a swipe. Contents is at the top right.</span></div>
+</header>
+
+<!-- ================= PART 1 ================= -->
+<div class="part"><div class="eyebrow">Part 1 of 2</div><h2>One trip, from zero</h2></div>
+
+<section id="words">
+  <div class="sec-head"><h3>Five words used on these pages</h3></div>
+  <div class="gloss">
+    <div><span class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span><b>Browser</b><span>The app you read the web in: Chrome, Firefox, Safari.</span></div>
+    <div><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><b>Address</b><span>The name you type, such as example.com.</span></div>
+    <div><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span><b>DNS</b><span>The web's address book. It turns a name into the server's number.</span></div>
+    <div><span class="ico" style="background:var(--slate)"><svg viewBox="0 0 24 24"><use href="#i-server"/></svg></span><b>Server</b><span>A computer somewhere that keeps the page and sends it out.</span></div>
+    <div><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></span><b>Cache</b><span>A copy kept close by, so the next visit can skip the trip.</span></div>
+  </div>
+  <div class="legend-chips" aria-label="Colours used in every picture">
+    <span><i style="background:var(--blue-t);border-color:var(--blue)"></i>Your request</span>
+    <span><i style="background:var(--orange-t);border-color:var(--orange)"></i>The page coming back</span>
+    <span><i style="background:var(--teal-t);border-color:var(--teal)"></i>Looking up an address</span>
+    <span><i style="background:var(--green-t);border-color:var(--green)"></i>The cache</span>
+    <span><i style="background:var(--red-t);border-color:var(--red)"></i>Slow or failed</span>
+  </div>
+</section>
+
+<section id="trip">
+  <div class="sec-head">
+    <div class="eyebrow">1.1</div>
+    <h2>Every page is a trip: find the server, ask it, draw what comes back</h2>
+  </div>
+  <figure class="panel scene" style="margin:0">
+    <div class="dia-wrap">
+      <svg class="dia" viewBox="0 0 960 330" role="img" aria-labelledby="trip-title">
+        <title id="trip-title">You type an address; the browser asks DNS for the server's number, asks the server for the page, and draws the page it gets back</title>
+        <g data-k="you"><circle cx="70" cy="165" r="40" class="f-blue"/><use href="#i-user" x="49" y="144" width="42" height="42" class="ic-w"/><text x="70" y="228" class="t" text-anchor="middle">You</text></g>
+        <g data-k="a1"><path class="flow b" d="M112,165 H152" marker-end="url(#ah-b)"/><circle cx="132" cy="139" r="12" class="nb"/><text x="132" y="143.5" class="nt" text-anchor="middle">1</text><circle r="6" class="pkt"><animateMotion dur="1.1s" repeatCount="indefinite" path="M112,165 H152"/></circle></g>
+        <g data-k="browser"><rect x="156" y="115" width="170" height="100" rx="18" class="f-purple"/><use href="#i-globe" x="227" y="124" width="28" height="28" class="ic-w"/><text x="241" y="176" class="tw" text-anchor="middle">Browser</text><text x="241" y="196" class="tws" text-anchor="middle">asks, then draws</text></g>
+        <g data-k="dns"><rect x="430" y="20" width="180" height="84" rx="18" class="f-teal"/><use href="#i-search" x="506" y="28" width="28" height="28" class="ic-w"/><text x="520" y="78" class="tw" text-anchor="middle">DNS</text><text x="520" y="96" class="tws" text-anchor="middle">the web's address book</text></g>
+        <g data-k="server"><rect x="430" y="226" width="180" height="84" rx="18" class="f-slate"/><use href="#i-server" x="506" y="234" width="28" height="28" class="ic-w"/><text x="520" y="284" class="tw" text-anchor="middle">The server</text><text x="520" y="302" class="tws" text-anchor="middle">keeps the page</text></g>
+        <g data-k="a2"><path class="flow t" d="M290,115 V50 H426" marker-end="url(#ah-t)"/><circle cx="360" cy="28" r="12" class="nb"/><text x="360" y="32.5" class="nt" text-anchor="middle">2</text><circle r="6" class="pkt t"><animateMotion dur="1.4s" repeatCount="indefinite" path="M290,115 V50 H426"/></circle></g>
+        <g data-k="a3"><path class="flow t" d="M426,82 H320 V111" marker-end="url(#ah-t)"/><circle cx="374" cy="104" r="12" class="nb"/><text x="374" y="108.5" class="nt" text-anchor="middle">3</text><circle r="6" class="pkt t"><animateMotion dur="1.4s" repeatCount="indefinite" path="M426,82 H320 V111"/></circle></g>
+        <g data-k="a4"><path class="flow b" d="M290,215 V296 H426" marker-end="url(#ah-b)"/><circle cx="360" cy="318" r="12" class="nb"/><text x="360" y="322.5" class="nt" text-anchor="middle">4</text><circle r="6" class="pkt"><animateMotion dur="1.4s" repeatCount="indefinite" path="M290,215 V296 H426"/></circle></g>
+        <g data-k="a5"><path class="flow o" d="M426,250 H320 V219" marker-end="url(#ah-o)"/><circle cx="374" cy="228" r="12" class="nb"/><text x="374" y="232.5" class="nt" text-anchor="middle">5</text><circle r="6" class="pkt o"><animateMotion dur="1.4s" repeatCount="indefinite" path="M426,250 H320 V219"/></circle></g>
+        <g data-k="a6"><path class="flow o" d="M328,165 H696" marker-end="url(#ah-o)"/><circle cx="650" cy="141" r="12" class="nb"/><text x="650" y="145.5" class="nt" text-anchor="middle">6</text><circle r="6" class="pkt o"><animateMotion dur="1.6s" repeatCount="indefinite" path="M328,165 H696"/></circle></g>
+        <g data-k="page"><rect x="700" y="112" width="230" height="106" rx="16" class="k-orange"/><use href="#i-doc" x="716" y="126" width="26" height="26" class="ic-o"/><text x="815" y="162" class="tb" text-anchor="middle">The page</text><text x="815" y="184" class="ts" text-anchor="middle">drawn on your screen</text></g>
+      </svg>
+    </div>
+    <div class="ctl"><button type="button" class="ctl-prev" aria-label="Previous step">‹ Back</button><button type="button" class="ctl-play" aria-pressed="true">Pause</button><button type="button" class="ctl-next" aria-label="Next step">Next ›</button><span class="ctl-pos"></span></div>
+    <ol class="beats">
+      <li data-on="you a1 browser">You type an address, such as example.com. Your browser takes it from there.</li>
+      <li data-on="browser a2 dns">The browser doesn't know where example.com lives, so it asks DNS, the web's address book.</li>
+      <li data-on="dns a3 browser">DNS answers with a number: the server's address, like a phone number for a name.</li>
+      <li data-on="browser a4 server">The browser calls that number and asks the server for the page.</li>
+      <li data-on="server a5 browser">The server sends the page back: its text, pictures and styles.</li>
+      <li data-on="browser a6 page">The browser draws it on your screen. Every link you click starts the trip again.</li>
+    </ol>
+  </figure>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part"><div class="eyebrow">Part 2 of 2</div><h2>What makes the second visit fast</h2></div>
+
+<section id="cache">
+  <div class="sec-head">
+    <div class="eyebrow">2.1</div>
+    <h2>A cache keeps a copy close by, so most visits skip the trip</h2>
+  </div>
+  <div class="panel">
+    <div class="pair">
+      <div class="side before"><span class="pill">Without a cache</span>
+        <svg class="dia mini" viewBox="0 0 400 200" role="img" aria-label="Every visit goes all the way to the server and back">
+          <text x="200" y="40" class="tm" text-anchor="middle">EVERY VISIT: THE WHOLE TRIP</text>
+          <rect x="20" y="70" width="110" height="60" rx="14" class="f-purple"/><text x="75" y="105" class="twx" text-anchor="middle">Browser</text>
+          <rect x="270" y="70" width="110" height="60" rx="14" class="f-slate"/><text x="325" y="105" class="twx" text-anchor="middle">Server</text>
+          <path class="flow b" d="M132,88 H266" marker-end="url(#ah-b)"/><circle r="5" class="pkt"><animateMotion dur="1.3s" repeatCount="indefinite" path="M132,88 H266"/></circle>
+          <path class="flow o" d="M268,112 H134" marker-end="url(#ah-o)"/><circle r="5" class="pkt o"><animateMotion dur="1.3s" repeatCount="indefinite" path="M268,112 H134"/></circle>
+          <use href="#i-clock" x="140" y="148" width="20" height="20" class="ic-r"/><text x="166" y="163" class="lim">ABOUT 600 MS, EVERY TIME</text>
+        </svg>
+        <p>Every visit asks the server again, even for a page that hasn't changed.</p></div>
+      <div class="side after"><span class="pill">With a cache</span>
+        <svg class="dia mini" viewBox="0 0 400 200" role="img" aria-label="The browser reads its own copy; the server is asked only when the page changed">
+          <rect x="20" y="40" width="110" height="60" rx="14" class="f-purple"/><text x="75" y="75" class="twx" text-anchor="middle">Browser</text>
+          <rect x="20" y="132" width="110" height="50" rx="10" class="k-green"/><use href="#i-box" x="30" y="146" width="22" height="22" class="ic-g"/><text x="90" y="162" class="tc" text-anchor="middle">Cache</text>
+          <path class="flow g" d="M75,102 V128" marker-end="url(#ah-g)"/><circle r="5" class="pkt g"><animateMotion dur="0.8s" repeatCount="indefinite" path="M75,102 V128"/></circle>
+          <rect x="270" y="40" width="110" height="60" rx="14" class="k-gone"/><text x="325" y="75" class="tc" text-anchor="middle" style="fill:var(--muted)">Server</text>
+          <path class="wire" d="M132,70 H266" marker-end="url(#ah)" style="stroke-dasharray:4 4"/><text x="200" y="60" class="tx" text-anchor="middle">only if it changed</text>
+          <text x="150" y="162" class="ts">about 5 ms, from your own disk</text>
+        </svg>
+        <p>The browser reads its own copy, and asks the server only when the page has changed.</p></div>
+    </div>
+  </div>
+  <div class="analogy">
+    <div style="background:var(--green-t);border:2px solid var(--green)"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></span><span><b>It is not a backup.</b> A backup keeps a copy in case the original is lost. A cache keeps a copy to skip a trip, and can be thrown away at any time.</span></div>
+    <div class="a1"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span><b>Think of a sticky note by the phone.</b> You write down a number you call often. When it changes, you look it up again.</span></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sec-head">
+    <div class="eyebrow">2.2</div>
+    <h2>The browser's cache and a CDN both skip trips, from different places</h2>
+    <p class="lead">A CDN is a set of servers spread around the world, each keeping copies of a site's pages close to the people who read them.</p>
+  </div>
+  <div class="panel">
+    <div class="dia-wrap">
+      <svg class="dia" viewBox="0 0 960 170" role="img" aria-labelledby="dist-title">
+        <title id="dist-title">Your browser's cache is on your computer, a CDN server is in your city, and the site's own server may be far away; each is asked only when the closer one has no copy</title>
+        <text x="480" y="20" class="tm" text-anchor="middle">HOW FAR EACH COPY IS FROM YOU</text>
+        <rect x="30" y="40" width="200" height="90" rx="18" class="f-purple"/><use href="#i-globe" x="117" y="48" width="26" height="26" class="ic-w"/><text x="130" y="96" class="tw" text-anchor="middle">Your browser</text><text x="130" y="116" class="tws" text-anchor="middle">its cache: about 5 ms</text>
+        <path class="flow b" d="M232,85 H374" marker-end="url(#ah-b)"/><circle r="5" class="pkt"><animateMotion dur="1.2s" repeatCount="indefinite" path="M232,85 H374"/></circle><text x="303" y="110" class="tx" text-anchor="middle">only if not cached</text>
+        <rect x="380" y="40" width="200" height="90" rx="18" class="f-blue"/><use href="#i-cloud" x="467" y="48" width="26" height="26" class="ic-w"/><text x="480" y="96" class="tw" text-anchor="middle">A CDN server</text><text x="480" y="116" class="tws" text-anchor="middle">in your city: about 30 ms</text>
+        <path class="flow b" d="M582,85 H724" marker-end="url(#ah-b)"/><circle r="5" class="pkt"><animateMotion dur="1.2s" repeatCount="indefinite" path="M582,85 H724"/></circle><text x="653" y="110" class="tx" text-anchor="middle">if the CDN has none</text>
+        <rect x="730" y="40" width="200" height="90" rx="18" class="f-slate"/><use href="#i-server" x="817" y="48" width="26" height="26" class="ic-w"/><text x="830" y="96" class="tw" text-anchor="middle">The site's server</text><text x="830" y="116" class="tws" text-anchor="middle">far away: about 300 ms</text>
+        <text x="480" y="160" class="ts" text-anchor="middle">The closer the copy, the shorter the trip.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="vs2">
+    <div class="card2" style="--c:var(--green)"><h4><svg viewBox="0 0 24 24"><use href="#i-box"/></svg>The browser's cache</h4><dl>
+      <dt>Where it lives</dt><dd>On your own computer</dd>
+      <dt>Who it helps</dt><dd>Only you, on your next visit</dd>
+      <dt>What it skips</dt><dd>The whole trip</dd>
+      <dt>Your first visit</dt><dd>No help: nothing is kept yet</dd></dl></div>
+    <div class="card2" style="--c:var(--blue)"><h4><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg>A CDN</h4><dl>
+      <dt>Where it lives</dt><dd>On servers near you, run by the site</dd>
+      <dt>Who it helps</dt><dd>Everyone nearby, from their first visit</dd>
+      <dt>What it skips</dt><dd>The long part of the trip, to the far-away server</dd>
+      <dt>Your first visit</dt><dd>Fast, if someone near you came first</dd></dl></div>
+  </div>
+  <p class="note">Most sites use both: the CDN makes the first visit quick, and the browser's cache makes the next one instant.</p>
+</section>
+
+<section id="recap">
+  <div class="sec-head">
+    <div class="eyebrow">2.3</div>
+    <h2>What to remember</h2>
+  </div>
+  <ul class="checks">
+    <li>Every page is a trip: find the server's number with DNS, ask the server, draw the reply.</li>
+    <li>The trip is the slow part, so the fastest visit is the one that skips it.</li>
+    <li>The browser's cache skips it for you on later visits; a CDN shortens it for everyone.</li>
+    <li>A cache is a copy to save time, not a backup: it can always be thrown away.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Want more depth? Open your browser's developer tools, go to the Network tab, reload a page, and watch each trip and each cache hit.</p>
+</footer>
