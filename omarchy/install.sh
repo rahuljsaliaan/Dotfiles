@@ -185,6 +185,18 @@ if command -v uv >/dev/null; then
     && printf '  ok       graphify (CLI + Claude Code skill)\n'
 fi
 
+# claude-md-optimizer: a third-party Claude Code skill that shrinks an
+# oversized CLAUDE.md / AGENTS.md with progressive disclosure. Cloned rather
+# than tracked here, pinned to the reviewed commit; `git pull` in its folder
+# updates it.
+CMO="$HOME/.claude/skills/claude-md-optimizer"
+if [[ -d $CMO/.git ]]; then
+  printf '  ok       claude-md-optimizer skill\n'
+elif git clone -q https://github.com/wrsmith108/claude-md-optimizer.git "$CMO" \
+    && git -C "$CMO" checkout -q 3fa06b3a51bca80df4e653d17ade516eb3757b03; then
+  printf '  installed claude-md-optimizer skill\n'
+fi
+
 # Microsoft Teams as a desktop app (teams-for-linux, prebuilt from the
 # project's GitHub releases) instead of the Chromium web app: it keeps running
 # in the tray when its window is closed, so notifications still arrive.
