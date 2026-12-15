@@ -126,6 +126,14 @@ copy nvim                   "$HOME/.config/nvim"
 
 # Claude Code (file by file; never the whole ~/.claude).
 copy claude/CLAUDE.md               "$HOME/.claude/CLAUDE.md"
+# learnings.md collects corrections and names real work, so only its empty
+# template is tracked: seed it when missing, never overwrite the entries.
+if [[ -e $HOME/.claude/learnings.md ]]; then
+  printf '  kept     %s\n' "$HOME/.claude/learnings.md"
+else
+  cp "$REPO/claude/learnings.md" "$HOME/.claude/learnings.md"
+  printf '  seeded   %s\n' "$HOME/.claude/learnings.md"
+fi
 copy claude/skills/lavish/SKILL.md  "$HOME/.claude/skills/lavish/SKILL.md"
 copy claude/skills/flipbook-explainer "$HOME/.claude/skills/flipbook-explainer"
 copy claude/statusline.sh           "$HOME/.claude/statusline.sh"

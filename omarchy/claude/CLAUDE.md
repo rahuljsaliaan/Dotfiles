@@ -1,5 +1,11 @@
 # Global preferences
 
+## Learnings from corrections (mandatory, every session)
+
+- **At the start of every session**, before the first task, read `~/.claude/learnings.md` and follow every Prevention Rule in it.
+- **Whenever the user corrects your work**, or asks you to undo, revert or fix something you built, append an entry to `~/.claude/learnings.md` in the same task, using its template (Date, Mistake, Root Cause, Prevention Rule), newest first under Entries.
+- The entries name real work, so `learnings.md` is never copied to the public Dotfiles repo: only its empty template is tracked there, and the installer creates the file only when it is missing.
+
 ## Git and GitHub: no Claude attribution
 
 - Never put Claude's name, or any AI attribution, on anything that goes to git or GitHub. That means no `Co-Authored-By: Claude …` trailer in commits, merge commits or squash commits, and no "Generated with Claude Code" line, robot emoji or claude.ai session link in pull requests, PR comments, issues, reviews or release notes.
