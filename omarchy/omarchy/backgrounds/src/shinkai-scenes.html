@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Shinkai's neon and eclipse wallpapers, drawn on a canvas. Rendered by
+     shinkai-scenes.mjs, which opens this page headless; open it by hand with
+     ?scene=neon-code to watch a scene's power-on. Colours are Shinkai's
+     (colors.toml): cyan, blue and magenta on the deep-sea navy.
+
+     Each scene is one draw function: on=1 is the wallpaper, on=0 the same
+     picture switched off (for the focus sign on unfocused screens). Its intro
+     is its own, because a flicker suits a neon tube and not an eclipse. -->
+<body style="margin:0;background:#070b12"><script>
+// Everything is laid out on 1920x1080 and drawn at 2560x1440. Canvas blurs
+// ignore the scale, so they are multiplied by hand: Z for pictures, ZM for
+// the intros' masks.
+const S=4/3,Z=S/.75,ZM=S/.5;
+const canvas=()=>{const c=document.createElement('canvas');c.width=2560;c.height=1440;c.getContext('2d').scale(S,S);return c};
+const W=1920,H=1080,C='#89ddff',B='#82aaff',P='#c792ea',OFF='#273247',TAU=Math.PI*2;
+const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s^s>>>14)>>>0)/4294967296);
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+function lin(c,x0,y0,x1,y1){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,C);g.addColorStop(.5,B);g.addColorStop(1,P);return g}
+function rad(c,x,y,r,stops){const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,k])=>g.addColorStop(o,k));return g}
+function bg(c,on,x=960,y=540){c.fillStyle='#080e18';c.fillRect(0,0,W,H);c.fillStyle=rad(c,x,y,1150,on?[[0,'#13233c'],[.5,'#0c1523'],[1,'rgba(7,11,18,0)']]:[[0,'#0b1320'],[1,'rgba(7,11,18,0)']]);c.fillRect(0,0,W,H)}
+function tube(c,d,w,style,on,glow=B,blur=34){const p=d instanceof Path2D?d:new Path2D(d);c.save();c.lineCap=c.lineJoin='round';c.lineWidth=w;
+ if(on){c.strokeStyle=style;c.shadowColor=glow;c.shadowBlur=blur*Z;c.stroke(p);c.shadowBlur=blur/3*Z;c.stroke(p)}else{c.strokeStyle=OFF;c.stroke(p)}c.restore()}
+function dot(c,x,y,r,f,on,glow){c.save();c.beginPath();c.arc(x,y,r,0,TAU);if(on&&glow){c.shadowColor=glow;c.shadowBlur=r*4*Z}c.fillStyle=f;c.fill();c.restore()}
+let ONLY=-1,PART=[960,540],TI=0;
+const lit1=on=>{const i=TI++;return on&&(ONLY<0||ONLY===i)};
+function wall(c,on,x=960,y=540){TI=0;if(on&&ONLY>=0){wall(c,0);c.globalAlpha=.55;const o=ONLY;ONLY=-1;wall(c,1,...PART);ONLY=o;c.globalAlpha=1;TI=0;return}bg(c,on,x,y);const r=rng(3),g=rng(8);
+ for(let yy=0,k=0;yy<H;yy+=54,k++)for(let xx=-(k%2)*70;xx<W;xx+=140){const d=Math.hypot(xx+70-x,yy+27-y),a=on?Math.max(.025,.17-d/5200):.02;c.fillStyle=rgba(d<420&&xx<x-60?C:xx>x+90?P:B,Math.max(.018,a*(.6+r()*.4)*(on?.75:1)));c.fillRect(xx+3,yy+3,134,48);const lit=on?Math.max(0,1-d/900):0;c.fillStyle=rgba('#a6accd',.012+.05*lit);c.fillRect(xx+3,yy+3,134,1.5);for(let i=0;i<7;i++){c.fillStyle=i%2?rgba('#04070c',.22):rgba('#a6accd',.012+.035*lit);c.fillRect(xx+6+g()*124,yy+7+g()*40,2+g()*5,1.5+g()*2)}}}
+function cable(c,d){c.strokeStyle='#04070c';c.lineWidth=5;c.stroke(new Path2D(d))}
+function sign(c,on,tubes,clips=[],w=24){const on0=on;for(const [d,k] of tubes){const on=lit1(on0);const p=d instanceof Path2D?d:new Path2D(d);
+  if(on){tube(c,p,w,k,1,k,95);tube(c,p,w*.83,k,1,k,40);tube(c,p,w*.33,'#f4fbff',1,k,10)}else{tube(c,p,w,OFF,0);c.save();c.lineCap=c.lineJoin='round';c.lineWidth=w*.67;c.strokeStyle='#121b2a';c.stroke(p);c.restore()}}
+ for(const [x,y] of clips){c.fillStyle='#05080e';c.fillRect(x-5,y-19,10,38)}}
+function neonCode(c,on){wall(c,on);cable(c,'M700 0C700 200 640 300 660 440M1220 0C1220 200 1280 300 1260 440');
+ sign(c,on,[['M740 390 L560 540 L740 690',C],['M1035 350 L885 730',B],['M1180 390 L1360 540 L1180 690',P]],[[650,465],[650,615],[995,452],[925,628],[1270,465],[1270,615]])}
+function neonKanji(c,on){wall(c,on);cable(c,'M850 0L850 130M1070 0L1070 130');
+ c.save();c.lineJoin='round';c.fillStyle=on?'rgba(7,11,18,.62)':'rgba(7,11,18,.5)';c.beginPath();c.roundRect(770,120,380,840,46);c.fill();c.restore();
+ const b=new Path2D();b.roundRect(770,120,380,840,46);sign(c,on,[[b,P]],[],14);
+ c.save();c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.font='300 300px "Noto Sans CJK JP","Noto Sans JP",sans-serif';
+ for(const [t,y,k] of [['深',350,C],['海',710,B]]){const o=lit1(on);if(o){c.shadowColor=k;c.shadowBlur=70*Z;c.fillStyle=k;c.fillText(t,960,y);c.shadowBlur=26*Z;c.fillText(t,960,y);c.shadowBlur=0;c.fillStyle='#e6f7ff';c.globalAlpha=.55;c.fillText(t,960,y);c.globalAlpha=1}else{c.fillStyle=OFF;c.fillText(t,960,y)}}c.restore()}
+function eclipse(c,on){const x=960,y=465,R=215;bg(c,on,x,y);const r=rng(5);
+ for(let i=0;i<170;i++)dot(c,r()*W,r()*790,.7+r()*1.6,rgba('#c8d3f5',(on?.5:.2)*r()),0);
+ const st=lin(c,x-R,y-R,x+R,y+R);
+ if(on){c.fillStyle=rad(c,x,y,640,[[0,rgba(B,.55)],[.34,rgba(B,.42)],[.55,rgba(P,.13)],[1,rgba(P,0)]]);c.fillRect(0,0,W,H);
+  c.save();c.filter=`blur(${9*Z}px)`;for(let i=0;i<90;i++){const a=r()*TAU,l=R+30+r()*r()*210;c.strokeStyle=rgba(a>4||a<1?P:a>2.4?C:B,.20);c.lineWidth=5+r()*12;c.beginPath();c.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);c.lineTo(x+Math.cos(a+.04)*l,y+Math.sin(a+.04)*l);c.stroke()}c.restore()}
+ const ring=new Path2D();ring.arc(x,y,R,0,TAU);if(on){tube(c,ring,12,st,1,B,90);tube(c,ring,5,'#eaf7ff',1,C,24)}else tube(c,ring,4,OFF,0);
+ dot(c,x,y,R-2,on?'#060a11':'#080d16',0);if(on)dot(c,x-R*.74,y-R*.68,15,'#fff',1,C);
+ const sg=c.createLinearGradient(0,830,0,H);sg.addColorStop(0,on?'#12233e':'#0a121e');sg.addColorStop(1,'#070b12');c.fillStyle=sg;c.fillRect(0,830,W,250);
+ for(let i=0;i<120;i++){const k=r(),yy=834+k*240,sp=130+k*230,xx=x+(r()+r()+r()-1.5)*sp*1.5,w=20+r()*110;c.fillStyle=on?rgba(xx<x-70?C:xx>x+70?P:'#cfe6ff',.5*(1-k*.7)*Math.max(.15,1-Math.abs(xx-x)/420)):rgba(B,.05);c.fillRect(xx-w/2,yy,w,2+k*3)}}
+function stars(c,on,n,h){const r=rng(9);for(let i=0;i<n;i++)dot(c,r()*W,r()*h,.7+r()*1.6,rgba('#c8d3f5',(on?.5:.2)*r()),0)}
+const circ=(x,y,r,a=0,b=TAU)=>{const p=new Path2D();p.arc(x,y,r,a,b);return p};
+function eclDawn(c,on){const R=1500,x=960,y=720+R;bg(c,on,960,700);stars(c,on,240,760);const q=circ(x,y,R,Math.PI*1.2,Math.PI*1.8);
+ if(on){c.fillStyle=rad(c,x,y,R+420,[[0,'rgba(0,0,0,0)'],[R/(R+420),rgba(B,.42)],[(R+110)/(R+420),rgba(P,.14)],[1,rgba(P,0)]]);c.fillRect(0,0,W,H);c.save();c.globalCompositeOperation='lighter';c.fillStyle=rad(c,960,720,560,[[0,rgba('#d5f3ff',.7)],[.12,rgba(C,.38)],[.45,rgba(B,.13)],[1,rgba(B,0)]]);c.fillRect(0,0,W,H);c.restore()}
+ dot(c,x,y,R,on?'#060a11':'#080d16',0);
+ if(on){const g=c.createLinearGradient(100,0,1820,0);g.addColorStop(0,rgba(C,0));g.addColorStop(.25,C);g.addColorStop(.5,'#f2fcff');g.addColorStop(.75,P);g.addColorStop(1,rgba(P,0));tube(c,q,7,g,1,B,50);dot(c,960,720,20,'#fff',1,C)}else tube(c,q,4,OFF,0)}
+const cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},out=(a,b,t)=>1-(1-cl((t-a)/(b-a)))**3;
+const strike=(t0,t,k=0)=>{const u=t-t0;return u<0?0:u<.05?.7:u<.15+k*.06?.05:u<.2+k*.06?.95:u<.31+k*.1?.18:u<.36+k*.1?.75:u<.42+k*.1?.4:1};
+// ---- Intros. t is in seconds.
+const fb=canvas(),lb=canvas(),mb=canvas(),F=fb.getContext('2d'),L=lb.getContext('2d'),M=mb.getContext('2d');
+// A neon scene with only its i-th tube lit, so tubes can strike one by one.
+function part(d,i){d.layers??={};if(!d.layers[i]){const v=canvas(),c=v.getContext('2d');ONLY=i;PART=d.parts[i];d.f(c,1);ONLY=-1;d.layers[i]=v}return d.layers[i]}
+const put=(img,a,mode='source-over')=>{if(a<=0)return;F.save();F.globalAlpha=Math.min(1,a);F.globalCompositeOperation=mode;F.drawImage(img,0,0,W,H);F.restore()};
+function masked(img,fn,a=1,mode='source-over'){M.clearRect(0,0,W,H);M.save();M.fillStyle=M.strokeStyle='#fff';fn(M);M.restore();L.clearRect(0,0,W,H);L.drawImage(img,0,0,W,H);L.globalCompositeOperation='destination-in';L.drawImage(mb,0,0,W,H);L.globalCompositeOperation='source-over';put(lb,a,mode)}
+const spot=(c,x,y,r,soft=.5)=>{if(r<=1)return;c.fillStyle=rad(c,x,y,r,[[0,'#fff'],[1-soft,'#fff'],[1,'rgba(255,255,255,0)']]);c.fillRect(-W,-H,3*W,3*H)};
+const trace=(c,path,len,u,w)=>{if(u<=0)return;c.filter=`blur(${9*ZM}px)`;c.lineWidth=w;c.lineJoin='round';c.setLineDash([len*u,99999]);c.stroke(path instanceof Path2D?path:new Path2D(path));c.filter='none';c.setLineDash([])};
+function transit(x,y,R,dx,dy,t,T){const u=cl((t-.45)/(T-.45)),k=2.25*R*(1-u),show=sm(0,.4,t),left=1-u*.8;
+ F.save();F.globalAlpha=show*left;F.fillStyle=rad(F,x,y,R*2.6,[[0,rgba(C,.55)],[.38,rgba(B,.4)],[1,rgba(B,0)]]);F.fillRect(0,0,W,H);F.globalAlpha=show;F.beginPath();F.arc(x,y,R,0,TAU);F.clip();F.fillStyle=rad(F,x,y,R,[[0,'#f6fdff'],[.7,'#d5f3ff'],[1,C]]);F.fillRect(x-R,y-R,2*R,2*R);F.fillStyle='#070c15';F.beginPath();F.arc(x+dx*k,y+dy*k,R+1,0,TAU);F.fill();F.restore()}
+function bead(x,y,a){if(a<=0)return;F.save();F.globalAlpha=a;F.globalCompositeOperation='lighter';F.fillStyle=rad(F,x,y,150,[[0,'#fff'],[.12,'#d5f3ff'],[.35,rgba(C,.35)],[1,rgba(B,0)]]);F.fillRect(0,0,W,H);F.restore()}
+const settle=(d,a,b,t)=>put(d.lit,sm(a,b,t));
+const A={
+ code(d,t){put(part(d,0),strike(.2,t),'lighten');put(part(d,2),strike(.45,t,1),'lighten');const u=out(1.35,1.75,t);if(u>0)masked(part(d,1),c=>c.fillRect(0,1080-1080*(.3+u*.7),W,H),1,'lighten');settle(d,1.9,2.6,t)},
+ street(d,t){const b=new Path2D();b.roundRect(770,120,380,840,46);masked(part(d,0),c=>trace(c,b,2362,sm(.1,1.3,t),150),1,'lighten');put(part(d,1),strike(1.4,t,0),'lighten');put(part(d,2),strike(1.85,t,2),'lighten');settle(d,2.9,3.4,t)},
+ water(d,t){const x=960,y=465,R=215;if(t<2.75){transit(x,y,R,.74,.68,t,2.6)}else{put(d.dark,1)}if(t>2.6)masked(d.lit,c=>spot(c,x,y,R*1.12+out(2.6,4.6,t)*1200,.55),sm(2.6,2.85,t));bead(x-R*.74,y-R*.68,sm(2.25,2.65,t)*(1-sm(2.75,3.6,t)))},
+ dawn(d,t){const u=sm(.2,3.2,t);masked(d.lit,c=>{c.save();c.translate(960,730);c.scale(1,.28+.72*sm(1.4,3.8,t));spot(c,0,0,40+u*1250,.85);c.restore()},sm(.1,.9,t));bead(960,722,sm(1.5,2.4,t)*(1-sm(2.6,3.9,t))*.8);settle(d,3,4.3,t)}
+};
+const SCENES={
+ 'neon-code':{f:neonCode,a:A.code,dur:2.7,parts:[[650,540],[960,540],[1270,540]]},
+ 'shinkai-sign':{f:neonKanji,a:A.street,dur:3.5,parts:[[960,540],[960,350],[960,710]]},
+ 'eclipse':{f:eclipse,a:A.water,dur:4.7},
+ 'first-light':{f:eclDawn,a:A.dawn,dur:4.4}};
+const FPS=30,HOLD=.5;
+function load(name){const d=SCENES[name];if(!d.lit){d.lit=canvas();d.dark=canvas();d.f(d.lit.getContext('2d'),1);d.f(d.dark.getContext('2d'),0)}return d}
+// The last frames are the wallpaper itself, so the hand-over does not show.
+function frame(d,t){if(t>=d.dur){put(d.lit,1);return fb}put(d.dark,1);d.a(d,t);return fb}
+const send=(name,c)=>new Promise(r=>c.toBlob(r,'image/png')).then(b=>fetch('/save/'+name,{method:'POST',body:b}));
+async function render(name){await document.fonts.ready;const d=load(name);await send('still.png',d.lit);await send('off.png',d.dark);
+ const n=Math.round((d.dur+HOLD)*FPS);for(let i=0;i<=n;i++)await send(`f${String(i).padStart(4,'0')}.png`,frame(d,i/FPS));await fetch('/done',{method:'POST'})}
+const q=new URLSearchParams(location.search),name=q.get('scene')||'neon-code';
+if(q.has('render'))render(name).catch(e=>fetch('/fail',{method:'POST',body:String(e.stack)}));
+else{fb.style.width='100%';document.body.append(fb);const d=load(name),t0=performance.now();(function step(){frame(d,(performance.now()-t0)/1000%(d.dur+1.5));requestAnimationFrame(step)})()}
+</script>
