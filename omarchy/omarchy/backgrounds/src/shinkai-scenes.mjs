@@ -1,4 +1,4 @@
-// Renders Shinkai's neon and eclipse wallpapers from shinkai-scenes.html: for
+// Renders Shinkai's neon, eclipse and deep-sea wallpapers from shinkai-scenes.html: for
 // each scene the wallpaper, its switched-off copy for the focus sign, and its
 // power-on intro (2560x1440, 30 fps).
 //
@@ -16,7 +16,7 @@ import { spawn, execFileSync } from 'node:child_process'
 
 // The number is the order in the theme's rotation: neon-code comes first, so a
 // switch to Shinkai lands on it. "0x" sorts before the pixel scenes' "1-".
-const order = { 'neon-code': '01', 'shinkai-sign': '02', 'eclipse': '03', 'first-light': '04' }
+const order = { 'neon-code': '01', 'shinkai-sign': '02', 'eclipse': '03', 'first-light': '04', 'seabed-base': '05' }
 const [out, ...picked] = process.argv.slice(2)
 const scenes = picked.length ? picked : Object.keys(order)
 if (!out || scenes.some(s => !order[s])) {
