@@ -16,7 +16,7 @@ import { spawn, execFileSync } from 'node:child_process'
 
 // The number is the order in the theme's rotation: neon-code comes first, so a
 // switch to Shinkai lands on it. "0x" sorts before the pixel scenes' "1-".
-const order = { 'neon-code': '01', 'shinkai-sign': '02', 'eclipse': '03', 'first-light': '04', 'seabed-base': '05' }
+const order = { 'neon-code': '01', 'shinkai-sign': '02', 'eclipse': '03', 'first-light': '04', 'data-gate': '05' }
 const [out, ...picked] = process.argv.slice(2)
 const scenes = picked.length ? picked : Object.keys(order)
 if (!out || scenes.some(s => !order[s])) {
