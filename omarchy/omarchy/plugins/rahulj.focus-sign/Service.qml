@@ -33,7 +33,7 @@ Item {
     [home + "/.config/omarchy/backgrounds/shinkai/02-shinkai-sign.png"]: branding + "shinkai-shinkai-sign-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/03-eclipse.png"]: branding + "shinkai-eclipse-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/04-first-light.png"]: branding + "shinkai-first-light-off.png",
-    [home + "/.config/omarchy/backgrounds/shinkai/05-seabed-base.png"]: branding + "shinkai-seabed-base-off.png",
+    [home + "/.config/omarchy/backgrounds/shinkai/05-data-gate.png"]: branding + "shinkai-data-gate-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/1-abyss.png"]: branding + "shinkai-abyss-off.png"
   })
   readonly property string stateDir: home + "/.local/state/omarchy/current"
