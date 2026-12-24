@@ -31,8 +31,8 @@ function cable(c,d){c.strokeStyle='#04070c';c.lineWidth=5;c.stroke(new Path2D(d)
 function sign(c,on,tubes,clips=[],w=24){const on0=on;for(const [d,k] of tubes){const on=lit1(on0);const p=d instanceof Path2D?d:new Path2D(d);
   if(on){tube(c,p,w,k,1,k,95);tube(c,p,w*.83,k,1,k,40);tube(c,p,w*.33,'#f4fbff',1,k,10)}else{tube(c,p,w,OFF,0);c.save();c.lineCap=c.lineJoin='round';c.lineWidth=w*.67;c.strokeStyle='#121b2a';c.stroke(p);c.restore()}}
  for(const [x,y] of clips){c.fillStyle='#05080e';c.fillRect(x-5,y-19,10,38)}}
-function neonCode(c,on){wall(c,on);cable(c,'M700 0C700 200 640 300 660 440M1220 0C1220 200 1280 300 1260 440');
- sign(c,on,[['M740 390 L560 540 L740 690',C],['M1035 350 L885 730',B],['M1180 390 L1360 540 L1180 690',P]],[[650,465],[650,615],[995,452],[925,628],[1270,465],[1270,615]])}
+function neonCode(c,on){wall(c,on);cable(c,'M700 0C700 200 640 300 660 457M1220 0C1220 200 1280 300 1260 457');
+ sign(c,on,[['M740 390 L560 540 L740 690',C],['M1035 350 L885 730',B],['M1180 390 L1360 540 L1180 690',P]])}
 function neonKanji(c,on){wall(c,on);cable(c,'M850 0L850 130M1070 0L1070 130');
  c.save();c.lineJoin='round';c.fillStyle=on?'rgba(7,11,18,.62)':'rgba(7,11,18,.5)';c.beginPath();c.roundRect(770,120,380,840,46);c.fill();c.restore();
  const b=new Path2D();b.roundRect(770,120,380,840,46);sign(c,on,[[b,P]],[],14);
