@@ -1,5 +1,5 @@
-// Focus sign: the pixel LED-panel wallpapers tell you which screen has focus.
-// Its </> stays lit on the focused screen; on every other screen a copy of the
+// Focus sign: the wallpaper tells you which screen has focus.
+// Its sign (or eclipse, or sunrise) stays lit on the focused screen; on every other screen a copy of the
 // wallpaper with the sign switched off is drawn over it, in the layer just
 // above the wallpaper and below every window. Nothing moves: the switched-off
 // copy jumps screens the moment focus does. Under windows it is hidden anyway,
@@ -22,12 +22,17 @@ Item {
   id: root
 
   readonly property string home: Quickshell.env("HOME")
-  // The pixel wallpapers this works with, each mapped to its switched-off copy:
-  // Tokyo Night's pixel-led, and Shinkai's three scenes. Shinkai's are
-  // rendered by backgrounds/src/shinkai-pixel.py (its `off` mode).
+  // The wallpapers this works with, each mapped to its switched-off copy: Tokyo
+  // Night's pixel-led, Shinkai's neon and eclipse scenes (rendered by
+  // backgrounds/src/shinkai-scenes.mjs) and its three pixel scenes
+  // (backgrounds/src/shinkai-pixel.py, its `off` mode).
   readonly property string branding: home + "/.config/omarchy/branding/focus-sign/"
   readonly property var offCopies: ({
     [home + "/.config/omarchy/backgrounds/tokyo-night/pixel-led.png"]: branding + "pixel-led-off.png",
+    [home + "/.config/omarchy/backgrounds/shinkai/01-neon-code.png"]: branding + "shinkai-neon-code-off.png",
+    [home + "/.config/omarchy/backgrounds/shinkai/02-shinkai-sign.png"]: branding + "shinkai-shinkai-sign-off.png",
+    [home + "/.config/omarchy/backgrounds/shinkai/03-eclipse.png"]: branding + "shinkai-eclipse-off.png",
+    [home + "/.config/omarchy/backgrounds/shinkai/04-first-light.png"]: branding + "shinkai-first-light-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/1-abyss.png"]: branding + "shinkai-abyss-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/2-tide.png"]: branding + "shinkai-tide-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/3-recolour.png"]: branding + "shinkai-recolour-off.png"
