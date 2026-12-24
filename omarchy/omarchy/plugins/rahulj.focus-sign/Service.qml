@@ -24,7 +24,7 @@ Item {
   readonly property string home: Quickshell.env("HOME")
   // The wallpapers this works with, each mapped to its switched-off copy: Tokyo
   // Night's pixel-led, Shinkai's neon and eclipse scenes (rendered by
-  // backgrounds/src/shinkai-scenes.mjs) and its three pixel scenes
+  // backgrounds/src/shinkai-scenes.mjs) and its pixel scene, Abyss
   // (backgrounds/src/shinkai-pixel.py, its `off` mode).
   readonly property string branding: home + "/.config/omarchy/branding/focus-sign/"
   readonly property var offCopies: ({
@@ -33,9 +33,7 @@ Item {
     [home + "/.config/omarchy/backgrounds/shinkai/02-shinkai-sign.png"]: branding + "shinkai-shinkai-sign-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/03-eclipse.png"]: branding + "shinkai-eclipse-off.png",
     [home + "/.config/omarchy/backgrounds/shinkai/04-first-light.png"]: branding + "shinkai-first-light-off.png",
-    [home + "/.config/omarchy/backgrounds/shinkai/1-abyss.png"]: branding + "shinkai-abyss-off.png",
-    [home + "/.config/omarchy/backgrounds/shinkai/2-tide.png"]: branding + "shinkai-tide-off.png",
-    [home + "/.config/omarchy/backgrounds/shinkai/3-recolour.png"]: branding + "shinkai-recolour-off.png"
+    [home + "/.config/omarchy/backgrounds/shinkai/1-abyss.png"]: branding + "shinkai-abyss-off.png"
   })
   readonly property string stateDir: home + "/.local/state/omarchy/current"
   readonly property string backgroundLink: stateDir + "/background"
