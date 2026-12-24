@@ -67,7 +67,7 @@ copy omarchy/backgrounds/tokyo-night/omarchy-mark.png "$HOME/.config/omarchy/bac
 copy omarchy/backgrounds/tokyo-night/intros/pixel-led.mp4 "$HOME/.config/omarchy/backgrounds/tokyo-night/intros/pixel-led.mp4"
 copy omarchy/backgrounds/shinkai                 "$HOME/.config/omarchy/backgrounds/shinkai"
 copy omarchy/branding/focus-sign/pixel-led-off.png "$HOME/.config/omarchy/branding/focus-sign/pixel-led-off.png"
-for scene in neon-code shinkai-sign eclipse first-light abyss; do
+for scene in neon-code shinkai-sign eclipse first-light seabed-base abyss; do
   copy "omarchy/branding/focus-sign/shinkai-$scene-off.png" "$HOME/.config/omarchy/branding/focus-sign/shinkai-$scene-off.png"
 done
 copy omarchy/branding/screensaver-sources/code-brackets.png "$HOME/.config/omarchy/branding/screensaver-sources/code-brackets.png"

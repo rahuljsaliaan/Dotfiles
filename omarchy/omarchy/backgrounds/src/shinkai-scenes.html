@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<!-- Shinkai's neon and eclipse wallpapers, drawn on a canvas. Rendered by
+<!-- Shinkai's neon, eclipse and deep-sea wallpapers, drawn on a canvas. Rendered by
      shinkai-scenes.mjs, which opens this page headless; open it by hand with
      ?scene=neon-code to watch a scene's power-on. Colours are Shinkai's
      (colors.toml): cyan, blue and magenta on the deep-sea navy.
@@ -55,6 +55,31 @@ function eclDawn(c,on){const R=1500,x=960,y=720+R;bg(c,on,960,700);stars(c,on,24
  if(on){const g=c.createLinearGradient(100,0,1820,0);g.addColorStop(0,rgba(C,0));g.addColorStop(.25,C);g.addColorStop(.5,'#f2fcff');g.addColorStop(.75,P);g.addColorStop(1,rgba(P,0));tube(c,q,7,g,1,B,50);dot(c,960,720,20,'#fff',1,C)}else tube(c,q,4,OFF,0)}
 const cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},out=(a,b,t)=>1-(1-cl((t-a)/(b-a)))**3;
 const strike=(t0,t,k=0)=>{const u=t-t0;return u<0?0:u<.05?.7:u<.15+k*.06?.05:u<.2+k*.06?.95:u<.31+k*.1?.18:u<.36+k*.1?.75:u<.42+k*.1?.4:1};
+// Deep water: no sunlight reaches it, so it is almost black and the machines
+// are the only light. LAMPS holds where a scene's light falls, by its seed.
+const LAMPS={37:[960,850,900]};let LAMP=null;
+function sea(c,on,seed){LAMP=on?LAMPS[seed]:null;const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,on?'#050910':'#060a11');g.addColorStop(.6,on?'#070d18':'#070b13');g.addColorStop(1,'#04070c');c.fillStyle=g;c.fillRect(0,0,W,H);const r=rng(seed);
+ if(LAMP){const [x,y,q]=LAMP;c.fillStyle=rad(c,x,y,q*1.25,[[0,rgba(B,.13)],[1,rgba(B,0)]]);c.fillRect(0,0,W,H)}
+ // marine snow, brighter where the light catches it
+ for(let i=0;i<260;i++){const x=r()*W,y=r()*H,z=r(),d=LAMP?Math.max(0,1-Math.hypot(x-LAMP[0],y-LAMP[1])/(LAMP[2]*1.3)):0;dot(c,x,y,.7+z*z*2.6,rgba(i%4?'#c8d3f5':C,on?.05+d*(.12+r()*.4):.045),0)}}
+// The seabed is dark except where a lamp falls on it.
+function ground(c,on,p,y){const g=c.createLinearGradient(0,y,0,H);g.addColorStop(0,on?'#0a1424':'#0a111c');g.addColorStop(1,'#04070c');c.fillStyle=g;c.fill(p);if(LAMP){const [x,ly,q]=LAMP;c.save();c.clip(p);c.fillStyle=rad(c,x,ly,q,[[0,rgba('#2f5fa8',.6)],[.5,rgba('#24477a',.26)],[1,rgba('#24477a',0)]]);c.fillRect(0,0,W,H);c.restore()}}
+function bubbles(c,on,x,y,n,seed){const r=rng(seed);for(let i=0;i<n;i++){const q=circ(x+(r()-.5)*70+Math.sin(i)*14,y-i*(26+r()*16),3+r()*8);c.lineWidth=2;c.strokeStyle=on?rgba(C,.55-.4*i/n):rgba(B,.1);c.stroke(q)}}
+function floor(c,on,y,seed,amp=34){const r=rng(seed),p1=r()*6,p2=r()*6;let d=`M0 ${H}`;for(let x=0;x<=W;x+=16)d+=`L${x} ${y+Math.sin(x/210+p1)*amp+Math.sin(x/83+p2)*amp*.3}`;ground(c,on,new Path2D(d+`L${W} ${H}Z`),y-amp)}
+// Rack lights: rows of dots and short bars inside a box.
+function leds(c,on,x,y,w,h,seed,k,step=20){const r=rng(seed);for(let yy=y+8;yy<y+h-8;yy+=step){c.fillStyle=on?'#16294a':'#0c1522';c.fillRect(x+6,yy,w-12,step*.62);const n=Math.floor((w-44)/11);for(let q=0;q<n;q++){const v=r();if(v<.62)dot(c,x+15+q*11,yy+step*.31,2.6,on?(v<.4?k:'#d5f3ff'):OFF,on&&v<.4,k)}if(on){c.fillStyle=rgba(k,.3+r()*.5);c.fillRect(x+w-24,yy+step*.2,4+r()*9,3)}}}
+function miniSub(c,on,x,y,s,dir=1,beam=520){c.save();c.translate(x,y);c.scale(s*dir,s);if(on&&beam){c.save();c.filter=`blur(${6*Z}px)`;c.fillStyle=rad(c,100,12,beam,[[0,rgba('#d5f3ff',.7)],[.3,rgba(C,.28)],[1,rgba(B,0)]]);c.fill(new Path2D(`M100 2L${100+beam} -90L${100+beam} 170L100 24Z`));c.restore()}
+ const h=new Path2D('M-100 0C-100 -46 -60 -60 -20 -60L30 -60C80 -60 104 -30 104 6C104 42 74 62 30 62L-30 62C-70 62 -100 42 -100 0Z');c.fillStyle=on?'#172b4b':'#0c1522';c.fill(h);tube(c,h,6,on?B:OFF,on,B,16);dot(c,46,-4,32,on?rgba(C,.75):'#0e1826',0);tube(c,circ(46,-4,32),5,on?C:OFF,on,C,14);tube(c,'M-100 -16L-134 -34L-134 38L-100 18M-40 -60L-40 -82L16 -82L16 -60',5,on?B:OFF,on,B,10);dot(c,104,12,10,on?'#f2fcff':OFF,on,C);c.restore()}
+const DOMES=[[960,850,300],[430,870,190],[1490,870,190]];
+function seabedBase(c,on){sea(c,on,37);if(on){c.fillStyle=rad(c,960,800,880,[[0,rgba(B,.4)],[1,rgba(B,0)]]);c.fillRect(0,0,W,H)}floor(c,on,860,17,14);
+ for(const [a,b] of [[600,680],[1240,1320]]){c.fillStyle=on?'#1a3259':'#0e1826';c.fillRect(a-20,790,b-a+40,60);tube(c,`M${a-20} 790L${b+20} 790M${a-20} 850L${b+20} 850`,4,on?B:OFF,on,B,14);for(let x=a;x<=b;x+=27)dot(c,x,820,6,on?C:OFF,on,C)}
+ DOMES.forEach(([x,y,R],i)=>{const k=[B,C,P][i],st=on?lin(c,x-R,y-R,x+R,y):OFF,h=new Path2D(`M${x-R} ${y}A${R} ${R} 0 0 1 ${x+R} ${y}Z`);c.fillStyle='#0a1322';c.fill(h);if(on){c.fillStyle=rad(c,x,y-20,R,[[0,rgba(k,.42)],[1,rgba(k,.1)]]);c.fill(h)}c.save();c.clip(h);
+  if(!i){for(let q=0;q<6;q++)leds(c,on,x-207+q*70,y-170,62,166,90+q,q<2?C:q<4?B:P,19);c.fillStyle=on?rgba(B,.7):OFF;c.fillRect(x-R,y-180,2*R,4);c.fillStyle=on?'#0f1d35':'#0b1320';c.fillRect(x-70,y-258,140,64);tube(c,'M-24 -14L-44 0L-24 14M8 -18L-8 18M24 -14L44 0L24 14'.replace(/([ML])(-?\d+) (-?\d+)/g,(m,a,X,Y)=>a+(+X+x)+' '+(+Y+y-226)),5,on?C:OFF,on,C,14)}
+  else{for(let q=0;q<3;q++){c.fillStyle=on?rgba(k,.22):'#0c1522';c.fillRect(x-95+q*66,y-84,54,40);c.lineWidth=2.5;c.strokeStyle=on?rgba(k,.9):OFF;c.strokeRect(x-95+q*66,y-84,54,40);tube(c,`M${x-88+q*66} ${y-60}l10 -8l9 10l10 -14l11 8`,2,on?'#d5f3ff':OFF,on,k,6)}c.fillStyle=on?rgba(k,.55):OFF;c.fillRect(x-115,y-32,230,4)}c.restore();
+  tube(c,h,5,st,on,k,28);c.lineWidth=2;c.strokeStyle=on?rgba(k,.4):rgba(B,.07);for(const q of [.38,.76]){c.beginPath();c.ellipse(x,y,R*q,R,0,Math.PI,TAU);c.stroke()}
+  c.fillStyle=on?'#1a3259':'#0e1826';c.fillRect(x-R-16,y,2*R+32,22)});
+ tube(c,'M960 550L960 400',5,on?B:OFF,on,B,12);tube(c,'M930 470L990 470M940 440L980 440',4,on?B:OFF,on,B,8);dot(c,960,390,12,on?'#f2fcff':OFF,on,C);
+ miniSub(c,on,1470,420,.62,-1,520);bubbles(c,on,430,660,8,10)}
 // ---- Intros. t is in seconds.
 const fb=canvas(),lb=canvas(),mb=canvas(),F=fb.getContext('2d'),L=lb.getContext('2d'),M=mb.getContext('2d');
 // A neon scene with only its i-th tube lit, so tubes can strike one by one.
@@ -71,13 +96,15 @@ const A={
  code(d,t){put(part(d,0),strike(.2,t),'lighten');put(part(d,2),strike(.45,t,1),'lighten');const u=out(1.35,1.75,t);if(u>0)masked(part(d,1),c=>c.fillRect(0,1080-1080*(.3+u*.7),W,H),1,'lighten');settle(d,1.9,2.6,t)},
  street(d,t){const b=new Path2D();b.roundRect(770,120,380,840,46);masked(part(d,0),c=>trace(c,b,2362,sm(.1,1.3,t),150),1,'lighten');put(part(d,1),strike(1.4,t,0),'lighten');put(part(d,2),strike(1.85,t,2),'lighten');settle(d,2.9,3.4,t)},
  water(d,t){const x=960,y=465,R=215;if(t<2.75){transit(x,y,R,.74,.68,t,2.6)}else{put(d.dark,1)}if(t>2.6)masked(d.lit,c=>spot(c,x,y,R*1.12+out(2.6,4.6,t)*1200,.55),sm(2.6,2.85,t));bead(x-R*.74,y-R*.68,sm(2.25,2.65,t)*(1-sm(2.75,3.6,t)))},
- dawn(d,t){const u=sm(.2,3.2,t);masked(d.lit,c=>{c.save();c.translate(960,730);c.scale(1,.28+.72*sm(1.4,3.8,t));spot(c,0,0,40+u*1250,.85);c.restore()},sm(.1,.9,t));bead(960,722,sm(1.5,2.4,t)*(1-sm(2.6,3.9,t))*.8);settle(d,3,4.3,t)}
+ dawn(d,t){const u=sm(.2,3.2,t);masked(d.lit,c=>{c.save();c.translate(960,730);c.scale(1,.28+.72*sm(1.4,3.8,t));spot(c,0,0,40+u*1250,.85);c.restore()},sm(.1,.9,t));bead(960,722,sm(1.5,2.4,t)*(1-sm(2.6,3.9,t))*.8);settle(d,3,4.3,t)},
+ base(d,t){masked(d.lit,c=>{const u=sm(.1,1,t);c.filter=`blur(${12*ZM}px)`;c.fill(new Path2D(`M${960-318*u} 868A${318*u} ${318*u} 0 0 1 ${960+318*u} 868Z`));if(u>.7)c.fillRect(915,375,90,260);c.filter='none'},sm(.1,.4,t));const u=sm(1,1.6,t);if(u>0)masked(d.lit,c=>{c.filter=`blur(${8*ZM}px)`;c.fillRect(655-u*75,780,u*85,84);c.fillRect(1255,780,u*85,84);c.filter='none'});const v=sm(1.6,2.3,t);if(v>0)masked(d.lit,c=>{spot(c,430,800,v*280,.35);spot(c,1490,800,v*280,.35)},v);bead(960,390,t>2.3&&(t*2.6%1)<.5?.8*(1-sm(3.3,3.6,t)):0);settle(d,2.7,3.6,t)}
 };
 const SCENES={
  'neon-code':{f:neonCode,a:A.code,dur:2.7,parts:[[650,540],[960,540],[1270,540]]},
  'shinkai-sign':{f:neonKanji,a:A.street,dur:3.5,parts:[[960,540],[960,350],[960,710]]},
  'eclipse':{f:eclipse,a:A.water,dur:4.7},
- 'first-light':{f:eclDawn,a:A.dawn,dur:4.4}};
+ 'first-light':{f:eclDawn,a:A.dawn,dur:4.4},
+ 'seabed-base':{f:seabedBase,a:A.base,dur:3.7}};
 const FPS=30,HOLD=.5;
 function load(name){const d=SCENES[name];if(!d.lit){d.lit=canvas();d.dark=canvas();d.f(d.lit.getContext('2d'),1);d.f(d.dark.getContext('2d'),0)}return d}
 // The last frames are the wallpaper itself, so the hand-over does not show.
