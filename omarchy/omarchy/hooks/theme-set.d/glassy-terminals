@@ -30,16 +30,23 @@ if tmux list-sessions >/dev/null 2>&1; then
   done
 fi
 
-# Personal: the terminal glass a little more solid than Omarchy's 0.65, so
-# windows read as their own surface lifted off the wallpaper (which still shows,
-# quieter) and text sits on a steadier background. Compared on Shinkai at 0.60,
-# 0.70 and 0.72; 0.70 won. Written into the glass block the theme switch just
-# added, before the alpha is resent to running terminals; new ones read it at
-# launch.
+# Personal: terminals keep a see-through background with crisp text. Omarchy 4.5
+# wrote the alpha into the theme's foot.ini itself; 4.6 fades whole windows
+# instead, text included, and writes none, so it is set here. 0.70 is a little
+# more solid than 4.5's 0.65, so windows read as their own surface lifted off
+# the wallpaper (which still shows, quieter). Compared on Shinkai at 0.60, 0.70
+# and 0.72; 0.70 won. New terminals read it at launch; running ones get it below.
 GLASS_ALPHA=0.70
-theme_foot="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme/foot.ini"
-if [[ -f $theme_foot ]] && grep -q '^# omarchy-glass begin' "$theme_foot"; then
-  sed -i "/^# omarchy-glass begin/,/^# omarchy-glass end/ s/^alpha=.*/alpha=$GLASS_ALPHA/" "$theme_foot"
+theme_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme"
+if grep -q '^\[colors-dark\]' "$theme_dir/foot.ini" 2>/dev/null; then
+  sed -i -e '/^[[:space:]]*alpha[[:space:]]*=/d' -e "/^\[colors-dark\]/a alpha=$GLASS_ALPHA" "$theme_dir/foot.ini"
+fi
+
+# btop paints its own background over that glass unless its main_bg is empty,
+# which 4.5 also took care of.
+if [[ -f $theme_dir/btop.theme ]] && ! grep -q '^theme\[main_bg\]=""' "$theme_dir/btop.theme"; then
+  sed -i 's/^theme\[main_bg\]=.*/theme[main_bg]=""/' "$theme_dir/btop.theme"
+  command -v omarchy-restart-btop >/dev/null && omarchy-restart-btop
 fi
 
 command -v omarchy-theme-set-foot >/dev/null && omarchy-theme-set-foot

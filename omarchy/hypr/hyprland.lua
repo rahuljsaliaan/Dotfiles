@@ -11,6 +11,9 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- omarchy_preinstalled_bindings = false
 
 -- Load Omarchy defaults.
+-- Your own gestures (hypr/gestures.lua) replace Omarchy's defaults.
+omarchy_default_gestures = false
+
 require("default.hypr.omarchy")
 
 -- Put your personal overrides in these files. They're loaded after Omarchy's
@@ -44,7 +47,9 @@ if hl.plugin and hl.plugin.hyprbars then
         button_rounding = -1,
         bar_buttons_alignment = "right",
         bar_button_padding = 6,
-        button_rest_opacity = 30,
+        -- Only the personal build has this one; Omarchy's own copy, used until
+        -- a rebuild after an update, would report it as a config error.
+        button_rest_opacity = hl.get_config("plugin.hyprbars.button_rest_opacity") ~= nil and 30 or nil,
         inactive_button_color = "rgba(00000000)",
       },
     },

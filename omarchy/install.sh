@@ -71,6 +71,7 @@ for scene in neon-code shinkai-sign eclipse first-light data-gate abyss; do
   copy "omarchy/branding/focus-sign/shinkai-$scene-off.png" "$HOME/.config/omarchy/branding/focus-sign/shinkai-$scene-off.png"
 done
 copy omarchy/branding/screensaver-sources/code-brackets.png "$HOME/.config/omarchy/branding/screensaver-sources/code-brackets.png"
+copy omarchy/screensaver/foot.ini                "$HOME/.config/omarchy/screensaver/foot.ini"
 copy omarchy/branding/screensaver.txt            "$HOME/.config/omarchy/branding/screensaver.txt"
 copy omarchy/hooks/theme-set.d/screensaver-art   "$HOME/.config/omarchy/hooks/theme-set.d/screensaver-art"
 copy omarchy/hooks/theme-set.d/glassy-terminals  "$HOME/.config/omarchy/hooks/theme-set.d/glassy-terminals"
@@ -348,7 +349,12 @@ omarchy-default-terminal foot >/dev/null && printf '  terminal foot\n'
 
 # Frosted windows and top bar.
 omarchy hyprland window transparency glassy >/dev/null && printf '  glassy   windows\n'
+# Omarchy 4.6's version of that toggle fades every window whole, text included.
+# Keep 4.5's: terminals get a see-through background (hooks/theme-set.d/
+# glassy-terminals) with crisp text, and only Nautilus fades.
+install -Dm644 "$REPO/omarchy/toggles/window-glassy.lua" "$HOME/.local/state/omarchy/toggles/hypr/window-glassy.lua"
 omarchy bar background glassy >/dev/null && printf '  glassy   top bar\n'
+omarchy dock background glassy >/dev/null && printf '  glassy   dock\n'
 
 # GTK/libadwaita apps: no buttons in their own header bars (Hyprland draws them).
 gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:' && printf '  gtk      header-bar buttons off\n'

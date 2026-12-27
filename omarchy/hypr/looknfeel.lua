@@ -70,7 +70,10 @@ hl.config({
 --
 -- Omarchy adds its own three buttons (× □ −) when the titlebar plugin loads,
 -- and the plugin can add buttons but never remove them, so instead of adding
--- more, each of Omarchy's buttons is restyled as it is added. This file loads
+-- more, each of Omarchy's buttons is restyled as it is added. Omarchy 4.6 added
+-- a fourth, ◫ (tile the window); it is left out, as Super + T does the same and
+-- it took the corner from close. 4.6 also draws its symbols as shapes, which
+-- would win over the glyphs below, so the shape is dropped. This file loads
 -- before default.hypr.toggles, where Omarchy sets the titlebars up.
 local function theme_color(key, fallback)
   local file = io.open(os.getenv("HOME") .. "/.local/state/omarchy/current/theme/colors.toml", "r")
@@ -115,6 +118,9 @@ local function restyle_titlebar_buttons(hyprbars)
   local add_button = hyprbars.add_button
   local pending, count = {}, 0
   hyprbars.add_button = function(button)
+    if button.shape == "tile" or button.icon == "◫" then
+      return
+    end
     local style = titlebar_buttons[button.icon]
     if not style then
       return add_button(button)
@@ -129,6 +135,7 @@ local function restyle_titlebar_buttons(hyprbars)
     for _, key in ipairs(titlebar_order) do
       local b, st = pending[key], titlebar_buttons[key]
       b.icon = st.icon
+      b.shape = nil
       b.bg_color = st.bg
       b.fg_color = titlebar_symbol
       b.size = titlebar_button_size
