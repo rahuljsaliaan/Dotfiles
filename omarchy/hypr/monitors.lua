@@ -18,6 +18,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale =
 hl.monitor({ output = "desc:Lenovo Group Limited 0x403D", mode = "preferred", position = "0x0", scale = 1.5 })
 hl.monitor({ output = "desc:BNQ BenQ GW2790 P8R0463901Q", mode = "preferred", position = "1280x0", scale = 1 }) -- middle (main)
 hl.monitor({ output = "desc:BNQ BenQ GW2790 P8R0464701Q", mode = "preferred", position = "3200x0", scale = 1 }) -- right
+hl.monitor({ output = "desc:Microstep G274F CC2H544701743", mode = "1920x1080@120", position = "auto", scale = 1 }) -- MSI at 120 Hz
 
 -- Configure a specific monitor.
 -- hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })
