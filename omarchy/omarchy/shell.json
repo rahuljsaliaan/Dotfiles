@@ -172,6 +172,7 @@
   ],
   "dock": {
     "autohide": true,
+    "background": "glassy",
     "pinned": [
       "chromium",
       "Gmail",

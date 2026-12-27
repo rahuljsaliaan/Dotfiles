@@ -349,6 +349,7 @@ omarchy-default-terminal foot >/dev/null && printf '  terminal foot\n'
 # Frosted windows and top bar.
 omarchy hyprland window transparency glassy >/dev/null && printf '  glassy   windows\n'
 omarchy bar background glassy >/dev/null && printf '  glassy   top bar\n'
+omarchy dock background glassy >/dev/null && printf '  glassy   dock\n'
 
 # GTK/libadwaita apps: no buttons in their own header bars (Hyprland draws them).
 gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:' && printf '  gtk      header-bar buttons off\n'
