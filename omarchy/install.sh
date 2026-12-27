@@ -71,6 +71,7 @@ for scene in neon-code shinkai-sign eclipse first-light data-gate abyss; do
   copy "omarchy/branding/focus-sign/shinkai-$scene-off.png" "$HOME/.config/omarchy/branding/focus-sign/shinkai-$scene-off.png"
 done
 copy omarchy/branding/screensaver-sources/code-brackets.png "$HOME/.config/omarchy/branding/screensaver-sources/code-brackets.png"
+copy omarchy/screensaver/foot.ini                "$HOME/.config/omarchy/screensaver/foot.ini"
 copy omarchy/branding/screensaver.txt            "$HOME/.config/omarchy/branding/screensaver.txt"
 copy omarchy/hooks/theme-set.d/screensaver-art   "$HOME/.config/omarchy/hooks/theme-set.d/screensaver-art"
 copy omarchy/hooks/theme-set.d/glassy-terminals  "$HOME/.config/omarchy/hooks/theme-set.d/glassy-terminals"

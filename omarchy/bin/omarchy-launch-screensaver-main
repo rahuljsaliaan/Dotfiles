@@ -57,13 +57,13 @@ while read -r m special; do
 
   case $terminal in
   *Alacritty*)
-    hypr_exec alacritty --class=org.omarchy.screensaver --config-file "$OMARCHY_PATH/default/alacritty/screensaver.toml" -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
+    hypr_exec alacritty --class=org.omarchy.screensaver --option font.size=18 -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
     ;;
   *ghostty*)
-    hypr_exec ghostty --class=org.omarchy.screensaver --config-file="$OMARCHY_PATH/default/ghostty/screensaver" --font-size=18 -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
+    hypr_exec ghostty --class=org.omarchy.screensaver --font-size=18 -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
     ;;
   *foot*)
-    hypr_exec foot --app-id=org.omarchy.screensaver --config="$OMARCHY_PATH/default/foot/screensaver.ini" -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
+    hypr_exec foot --app-id=org.omarchy.screensaver --config="$HOME/.config/omarchy/screensaver/foot.ini" -e "$HOME/.local/bin/omarchy-screensaver-tokyo"
     ;;
   *kitty*)
     hypr_exec kitty --class=org.omarchy.screensaver --override font_size=18 --override window_padding_width=0 -e "$HOME/.local/bin/omarchy-screensaver-tokyo"

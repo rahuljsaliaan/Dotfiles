@@ -467,3 +467,12 @@ end, { timeout = 1, type = "oneshot" })
 -- matching one window replaces the all-windows rule above instead of adding
 -- to it.
 o.window({ class = "^chromium$" }, { suppress_event = "maximize activatefocus" })
+
+-- The screensaver (~/.local/bin/omarchy-launch-screensaver-main) is a terminal
+-- made fullscreen. These rules were Omarchy's until 4.6 replaced its own with a
+-- separate program. The launcher picks the workspace; a terminal mapped again
+-- as it closes lands out of sight instead of taking fullscreen from a window.
+o.window("org.omarchy.screensaver", { fullscreen = true })
+o.window("org.omarchy.screensaver", { float = true })
+o.window("org.omarchy.screensaver", { animation = "slide" })
+o.window("org.omarchy.screensaver", { workspace = "special:screensaver silent" })
