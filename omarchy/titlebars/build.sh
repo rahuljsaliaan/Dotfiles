@@ -10,7 +10,10 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$HOME/.local/src/omarchy-hyprland-titlebars"
-TAG="v0.2.2"   # the release the patch was written against
+# The release Omarchy installed, which is the one that builds against the installed
+# Hyprland. A pinned older one stopped compiling with Hyprland 0.57.
+VERSION="$(pacman -Q omarchy-hyprland-titlebars | awk '{print $2}')"
+TAG="v${VERSION%-*}"
 DEST="$HOME/.local/lib/omarchy-hyprland-titlebars/titlebars.so"
 
 if [[ ! -d $SRC/.git ]]; then
@@ -24,9 +27,9 @@ git apply "$HERE/button-rest-opacity.patch"
 
 mkdir -p build
 g++ -shared -fPIC -O2 -std=c++23 -fno-gnu-unique \
-  $(pkg-config --cflags hyprland libdrm libinput libudev pixman-1 wayland-server xkbcommon) \
-  main.cpp barDeco.cpp BarPassElement.cpp appName.cpp -o build/titlebars.so \
-  $(pkg-config --libs libdrm libinput libudev pixman-1 wayland-server xkbcommon) -lrt
+  $(pkg-config --cflags hyprland hyprgraphics libdrm libinput libudev pixman-1 wayland-server xkbcommon) \
+  ./*.cpp -o build/titlebars.so \
+  $(pkg-config --libs hyprgraphics libdrm libinput libudev pixman-1 wayland-server xkbcommon) -lrt
 
 install -Dm755 build/titlebars.so "$DEST"
 pacman -Q hyprland >"$(dirname "$DEST")/built-for"   # read by looknfeel.lua and omarchy-custom-check
