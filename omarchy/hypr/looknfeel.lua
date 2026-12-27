@@ -149,11 +149,11 @@ end
 -- Use the personal build only when it was built for the installed Hyprland
 -- (built-for holds `pacman -Q hyprland` from its build); a stale build fails
 -- to load and leaves no title bars, so fall back to Omarchy's copy until
--- omarchy-custom-check rebuilds it. Once a titlebar plugin is loaded, keep
--- the same path on reloads rather than load a second copy.
+-- omarchy-custom-check rebuilds it. Never decide by hl.plugin.hyprbars: it is
+-- set for either copy, and loading a plugin reloads the config, so a stale build
+-- made the two swap places forever and Hyprland never finished starting.
 local function personal_titlebars_present()
   if not file_exists(PERSONAL_TITLEBARS) then return false end
-  if hl.plugin.hyprbars then return true end
   local f = io.open((PERSONAL_TITLEBARS:gsub("titlebars%.so$", "built-for")), "r")
   if not f then return false end
   local name, version = (f:read("l") or ""):match("^(%S+) (%S+)$")
