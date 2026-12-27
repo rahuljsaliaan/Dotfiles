@@ -348,6 +348,10 @@ omarchy-default-terminal foot >/dev/null && printf '  terminal foot\n'
 
 # Frosted windows and top bar.
 omarchy hyprland window transparency glassy >/dev/null && printf '  glassy   windows\n'
+# Omarchy 4.6's version of that toggle fades every window whole, text included.
+# Keep 4.5's: terminals get a see-through background (hooks/theme-set.d/
+# glassy-terminals) with crisp text, and only Nautilus fades.
+install -Dm644 "$REPO/omarchy/toggles/window-glassy.lua" "$HOME/.local/state/omarchy/toggles/hypr/window-glassy.lua"
 omarchy bar background glassy >/dev/null && printf '  glassy   top bar\n'
 omarchy dock background glassy >/dev/null && printf '  glassy   dock\n'
 
