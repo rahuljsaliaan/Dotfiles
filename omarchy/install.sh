@@ -101,10 +101,8 @@ copy teams-for-linux/config.json         "$HOME/.config/teams-for-linux/config.j
 # Tracktion Waveform launcher that starts it in the current theme's colours.
 copy applications/waveform14.desktop "$HOME/.local/share/applications/waveform14.desktop"
 
-# Open/Save dialogs in Nautilus instead of the plain GTK chooser.
+# Open/Save dialogs in Files (Folio) instead of the plain GTK chooser.
 copy xdg-desktop-portal/hyprland-portals.conf  "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
-copy xdg-desktop-portal/portals/nautilus.portal "$HOME/.local/share/xdg-desktop-portal/portals/nautilus.portal"
-copy systemd/xdg-desktop-portal.service.d/nautilus-filechooser.conf "$HOME/.config/systemd/user/xdg-desktop-portal.service.d/nautilus-filechooser.conf"
 
 # Prompt, terminal multiplexer and editor.
 copy omarchy/themed/starship.toml.tpl "$HOME/.config/omarchy/themed/starship.toml.tpl"
@@ -158,8 +156,8 @@ if [[ ! -f $starship_theme ]] && command -v omarchy >/dev/null; then
   omarchy theme set "$(omarchy theme current)" >/dev/null 2>&1 && printf '  rendered %s\n' "$starship_theme"
 fi
 
-# Restart the portal service so the Nautilus file chooser takes effect.
-systemctl --user daemon-reload && systemctl --user restart xdg-desktop-portal && printf '  restarted xdg-desktop-portal (Nautilus file chooser)\n'
+# Restart the portal service so the Files file chooser takes effect.
+systemctl --user daemon-reload && systemctl --user restart xdg-desktop-portal && printf '  restarted xdg-desktop-portal (Files file chooser)\n'
 
 # The focus sign watches the wallpaper link with inotifywait, so it steps
 # aside the moment a theme intro starts.
@@ -351,7 +349,7 @@ omarchy-default-terminal foot >/dev/null && printf '  terminal foot\n'
 omarchy hyprland window transparency glassy >/dev/null && printf '  glassy   windows\n'
 # Omarchy 4.6's version of that toggle fades every window whole, text included.
 # Keep 4.5's: terminals get a see-through background (hooks/theme-set.d/
-# glassy-terminals) with crisp text, and only Nautilus fades.
+# glassy-terminals) with crisp text, and only Files fades.
 install -Dm644 "$REPO/omarchy/toggles/window-glassy.lua" "$HOME/.local/state/omarchy/toggles/hypr/window-glassy.lua"
 omarchy bar background glassy >/dev/null && printf '  glassy   top bar\n'
 omarchy dock background glassy >/dev/null && printf '  glassy   dock\n'
