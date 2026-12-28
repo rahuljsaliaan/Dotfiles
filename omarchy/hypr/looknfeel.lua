@@ -205,13 +205,12 @@ hl.config({
   },
 })
 
--- Nautilus stays glassy everywhere. Glassy windows fade it to 0.75 (GTK draws
--- it solid), but on a floating workspace Omarchy forces windows to 1.0, and the
+-- Files (Folio) stays glassy everywhere. Glassy windows fade it to 0.75, but on a floating workspace Omarchy forces windows to 1.0, and the
 -- two rules took turns: every folder change flipped it between glass and solid.
 -- One overriding value settles it, added once the rest of the config has loaded
 -- so it comes after both of those rules.
 hl.timer(function()
-  o.window("org\\.gnome\\.Nautilus", { opacity = "0.80 override 0.80 override" })
+  o.window("^folio$", { opacity = "0.80 override 0.80 override" })
 end, { timeout = 1, type = "oneshot" })
 
 -- Floating workspaces: a window opening onto an empty one sits exactly in the

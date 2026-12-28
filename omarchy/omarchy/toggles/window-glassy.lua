@@ -3,9 +3,8 @@
 -- background itself from omarchy-theme-set-glass, which keeps their text crisp.
 require("default.hypr.glass")()
 
--- GTK apps fade as a whole, since GTK draws their backgrounds solid, and get
--- their blur from the backdrop-filter Glassy adds to the user's gtk.css.
-o.window("org\\.gnome\\.Nautilus", { opacity = "0.75 0.75" })
+-- Files (Folio) fades as a whole.
+o.window("^folio$", { opacity = "0.75 0.75" })
 
 hl.layer_rule({
   match = { namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-polkit|omarchy-reminders|omarchy-clipboard|omarchy-emojis|omarchy-image-selector|omarchy-keyboard-panel|omarchy-network-qr)$" },
